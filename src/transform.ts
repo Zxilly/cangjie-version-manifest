@@ -124,6 +124,7 @@ export interface OutputManifest {
     sts: ChannelData;
     lts: ChannelData;
     nightly?: ChannelData;
+    cjcj?: ChannelData;
   };
 }
 

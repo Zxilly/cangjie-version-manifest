@@ -61,6 +61,7 @@ export const SdkPackageSchema = z.object({
 export const ComponentPackageSchema = z.object({
   name: z.string(),
   url: z.string(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 
 // stdx 按其归档平台 token（如 linux-x64、ohos-aarch64）分别收录；doc / stdx-doc
@@ -77,11 +78,38 @@ export const ChannelDataSchema = z.object({
   components: z.record(z.string(), VersionComponentsSchema).optional(),
 });
 
+const LowerHexSha256Schema = z.string().regex(/^[a-f0-9]{64}$/);
+
+export const CjcjSdkPackageSchema = z.object({
+  name: z.string().min(1),
+  sha256: LowerHexSha256Schema,
+  url: z.string().url(),
+});
+
+export const CjcjComponentPackageSchema = z.object({
+  name: z.string().min(1),
+  url: z.string().url(),
+  sha256: LowerHexSha256Schema,
+});
+
+export const CjcjVersionComponentsSchema = z.object({
+  docs: CjcjComponentPackageSchema.optional(),
+  "stdx-docs": CjcjComponentPackageSchema.optional(),
+  stdx: z.record(z.string(), CjcjComponentPackageSchema).optional(),
+});
+
+export const CjcjChannelDataSchema = z.object({
+  latest: z.string().min(1),
+  versions: z.record(z.string(), z.record(z.string(), CjcjSdkPackageSchema)),
+  components: z.record(z.string(), CjcjVersionComponentsSchema).optional(),
+});
+
 export const OutputManifestSchema = z.object({
   channels: z.object({
     sts: ChannelDataSchema,
     lts: ChannelDataSchema,
     nightly: ChannelDataSchema.optional(),
+    cjcj: ChannelDataSchema.optional(),
   }),
 });
 

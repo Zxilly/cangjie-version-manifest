@@ -33,6 +33,16 @@
 
 客户端仅在操作 nightly 版本时获取 `nightly.json`，避免常规 LTS/STS 请求加载额外的版本数据。
 
+独立生成的 [`cjcj.json`](./cjcj.json) 包含 [`cjcj`](https://github.com/cjcj-dev/cjcj) 通道数据（仅收录 `>= 0.0.2` 版本，包含各宿主与交叉编译 SDK 以及独立发布的 `stdx` 组件与校验摘要）：
+
+```jsonc
+{
+  "latest": "0.0.2",
+  "versions": { /* ... */ },
+  "components": { /* ... */ }
+}
+```
+
 每个版本下的 SDK 按工具链标识组织。原生 SDK 使用宿主平台标识：
 
 | 标识 | 宿主平台 |
@@ -129,9 +139,9 @@ nightly 通道基于 GitCode `Cangjie/nightly_build` Releases 中的静态资产
 
 ## 自动更新
 
-nightly 工作流每 6 小时运行一次，将 `nightly.json` 直接提交到 `master`。
+nightly 工作流与 cjcj 工作流每 6 小时运行一次，分别将 `nightly.json` 与 `cjcj.json` 直接提交到 `master`。
 正式版本工作流通过 PR 更新 `versions.json` 中的 LTS/STS 及其附加组件，供人工审核。
-两个工作流共用同一个并发组，分别维护各自的数据文件。
+三个工作流共用同一个并发组，分别维护各自的数据文件。
 
 ## 本地使用
 
@@ -139,6 +149,7 @@ nightly 工作流每 6 小时运行一次，将 `nightly.json` 直接提交到 `
 pnpm install
 pnpm scrape:releases
 pnpm scrape:nightly
+pnpm update:cjcj
 ```
 
 ## 许可证
