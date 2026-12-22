@@ -24,7 +24,39 @@ interface ApiRelease {
   assets?: ApiReleaseAsset[];
 }
 
-export function fetchJson(
+class RateLimited extends Error {
+  constructor(url: string, readonly retryAfter?: string) {
+    super(`HTTP 429 fetching ${url}`);
+  }
+}
+
+export async function withRateLimitRetry<T>(
+  read: () => Promise<T>,
+  sleep = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms)),
+): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try { return await read(); }
+    catch (err) {
+      if (!(err instanceof RateLimited) || attempt >= 2) throw err;
+      const value = err.retryAfter?.trim();
+      const requested = !value ? NaN : /^\d+$/.test(value)
+        ? Number(value) * 1000 : Date.parse(value) - Date.now();
+      const delay = Math.max(15_000 * (2 ** attempt), Number.isNaN(requested) ? 0 : requested);
+      // Never retry before Retry-After, nor hold a scheduled job open indefinitely.
+      if (delay > 120_000) throw err;
+      console.error(`${err.message}; retry ${attempt + 1}/2 in ${delay} ms`);
+      await sleep(delay);
+    }
+  }
+}
+
+export { RateLimited };
+
+export function fetchJson(url: string, headers: Record<string, string>): Promise<unknown> {
+  return withRateLimitRetry(() => fetchJsonOnce(url, headers));
+}
+
+function fetchJsonOnce(
   url: string,
   headers: Record<string, string>,
   redirectsLeft = MAX_REDIRECTS,
@@ -43,13 +75,13 @@ export function fetchJson(
             return;
           }
           const next = new URL(res.headers.location, url).toString();
-          fetchJson(next, headers, redirectsLeft - 1).then(resolve, reject);
+          fetchJsonOnce(next, new URL(next).origin === new URL(url).origin ? headers : {}, redirectsLeft - 1).then(resolve, reject);
           return;
         }
 
         if (status < 200 || status >= 300) {
           res.resume();
-          reject(new Error(`HTTP ${status} fetching ${url}`));
+          reject(status === 429 ? new RateLimited(url, res.headers["retry-after"]) : new Error(`HTTP ${status} fetching ${url}`));
           return;
         }
 
@@ -70,7 +102,11 @@ export function fetchJson(
   });
 }
 
-export function fetchText(url: string, redirectsLeft = MAX_REDIRECTS): Promise<string> {
+export function fetchText(url: string): Promise<string> {
+  return withRateLimitRetry(() => fetchTextOnce(url));
+}
+
+function fetchTextOnce(url: string, redirectsLeft = MAX_REDIRECTS): Promise<string> {
   return new Promise((resolve, reject) => {
     const req = https.get(
       url,
@@ -88,12 +124,12 @@ export function fetchText(url: string, redirectsLeft = MAX_REDIRECTS): Promise<s
             reject(new Error(`Checksum redirect requires HTTPS: ${next}`));
             return;
           }
-          fetchText(next.toString(), redirectsLeft - 1).then(resolve, reject);
+          fetchTextOnce(next.toString(), redirectsLeft - 1).then(resolve, reject);
           return;
         }
         if (status < 200 || status >= 300) {
           res.resume();
-          reject(new Error(`HTTP ${status} fetching ${url}`));
+          reject(status === 429 ? new RateLimited(url, res.headers["retry-after"]) : new Error(`HTTP ${status} fetching ${url}`));
           return;
         }
         const chunks: Buffer[] = [];
@@ -123,19 +159,19 @@ function toRawReleases(apiReleases: ApiRelease[]): RawRelease[] {
 }
 
 // 分页拉取一个 release API 的全部 release。
-async function fetchAllReleases(apiBase: string, headers: Record<string, string>): Promise<RawRelease[]> {
+export async function fetchAllReleases(apiBase: string, headers: Record<string, string>, readJSON = fetchJson): Promise<RawRelease[]> {
   const all: RawRelease[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const url = `${apiBase}?per_page=${PER_PAGE}&page=${page}`;
-    const body = await fetchJson(url, headers);
+    const body = await readJSON(url, headers);
     if (!Array.isArray(body)) {
       throw new Error(`Expected an array of releases from ${url}`);
     }
     const releases = toRawReleases(body as ApiRelease[]);
     all.push(...releases);
-    if (releases.length < PER_PAGE) break;
+    if (releases.length < PER_PAGE) return all;
   }
-  return all;
+  throw new Error(`Incomplete release list: reached ${MAX_PAGES} full pages at ${apiBase}`);
 }
 
 export async function fetchStdxReleases(): Promise<RawRelease[]> {

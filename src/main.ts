@@ -1,7 +1,7 @@
 import { getAllJsUrls, fetchUrl } from "./fetcher.js";
 import { fetchDocsReleases, fetchStdxReleases } from "./component-fetcher.js";
-import { writeManifest } from "./manifest-file.js";
-import { releaseManifest } from "./manifest-update.js";
+import { readManifest, writeManifest } from "./manifest-file.js";
+import { assertChannelProgress, releaseManifest } from "./manifest-update.js";
 import { tryParseVersionScript } from "./parser.js";
 import { attachComponents, transformVersionData } from "./transform.js";
 import type { VersionMap } from "./schema.js";
@@ -42,16 +42,12 @@ async function main(): Promise<void> {
     throw new Error("Transformed manifest is empty — refusing to overwrite output");
   }
 
-  // 组件链接来自 release API（gitcode cangjie_stdx + cangjie-docs-bundle）。
-  // 组件采集失败时保留已抓到的 SDK 数据，并输出清晰警告。
-  try {
-    const [stdxReleases, docsReleases] = await Promise.all([fetchStdxReleases(), fetchDocsReleases()]);
-    attachComponents(manifest, stdxReleases, docsReleases);
-    const stsComp = Object.keys(manifest.channels.sts.components ?? {}).length;
-    const ltsComp = Object.keys(manifest.channels.lts.components ?? {}).length;
-    console.error(`Components — STS: ${stsComp}, LTS: ${ltsComp}`);
-  } catch (e) {
-    console.error(`Warning: failed to attach components: ${(e as Error).message}`);
+  // A failed component source is not evidence that existing assets disappeared.
+  const [stdxReleases, docsReleases] = await Promise.all([fetchStdxReleases(), fetchDocsReleases()]);
+  attachComponents(manifest, stdxReleases, docsReleases);
+  const existing = await readManifest();
+  for (const key of ["lts", "sts"] as const) {
+    assertChannelProgress(key, existing.channels[key], manifest.channels[key]);
   }
 
   await writeManifest(releaseManifest(manifest));

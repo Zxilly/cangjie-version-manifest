@@ -37,7 +37,7 @@
 
 ```jsonc
 {
-  "latest": "0.0.2",
+  "latest": "0.0.3",
   "versions": { /* ... */ },
   "components": { /* ... */ }
 }
@@ -142,6 +142,9 @@ nightly 通道基于 GitCode `Cangjie/nightly_build` Releases 中的静态资产
 nightly 工作流与 cjcj 工作流每 6 小时运行一次，分别将 `nightly.json` 与 `cjcj.json` 直接提交到 `master`。
 正式版本工作流通过 PR 更新 `versions.json` 中的 LTS/STS 及其附加组件，供人工审核。
 三个工作流共用同一个并发组，分别维护各自的数据文件。
+组件或 nightly 接口返回 429 时会有限退避，遵守 Retry-After；超出等待预算则保留原清单并报告失败。
+抓取不完整、最新版本回退、已有平台或组件消失时拒绝覆盖。nightly 允许发布新版本时滚动淘汰最旧历史。
+确认上游有意撤回的版本或组件后，需要单独审核清单变更。
 
 ## 本地使用
 
