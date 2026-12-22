@@ -1,5 +1,4 @@
 import semver from "semver";
-import type { ScoopChecksum } from "./nightly-scoop.js";
 import { parseStdxRelease, type RawRelease } from "./components.js";
 import type { ComponentPackage, SdkPackage, VersionComponents, VersionPackages } from "./schema.js";
 import { detectToolchainKey, type ChannelData } from "./transform.js";
@@ -31,7 +30,7 @@ async function readPublishedSDKChecksums(
       release.assets
         .filter((asset) => {
           const identity = nightlySdkIdentity(asset.name);
-          return identity !== null && identity.toolchain !== "win32-x64";
+          return identity !== null && !requiresHistoricalChecksum(identity);
         })
         .map((asset) => [asset.name, asset]),
     );
@@ -85,6 +84,13 @@ function nightlySdkIdentity(name: string): { version: string; toolchain: string 
   return { toolchain, version: parts.slice(versionIndex).join("-") };
 }
 
+// Never reimport historically unreliable native Windows sidecars. The checked-in
+// manifest carries the verified hashes through the switch to release sidecars.
+function requiresHistoricalChecksum({ version, toolchain }: { version: string; toolchain: string }): boolean {
+  const day = /[.](\d{8})\d{6}$/.exec(version)?.[1];
+  return toolchain === "win32-x64" && day !== undefined && day >= "20260903" && day < "20261222";
+}
+
 function docsComponent(release: RawRelease, version: string): ComponentPackage | undefined {
   const asset = release.assets.find((candidate) => {
     const match = DOCS_HTML_RE.exec(candidate.name);
@@ -110,7 +116,6 @@ export async function buildNightlyChannel(
   releases: RawRelease[],
   readAssetText: ReadAssetText,
   existing?: ChannelData,
-  scoopChecksums: ReadonlyMap<string, ScoopChecksum> = new Map(),
 ): Promise<ChannelData> {
   const versions: Record<string, VersionPackages> = {};
   const components: Record<string, VersionComponents> = {};
@@ -133,22 +138,19 @@ export async function buildNightlyChannel(
         throw new Error(`Nightly release ${release.tag} contains SDK versions ${releaseVersion} and ${identity.version}`);
       }
       releaseVersion = identity.version;
-      // Workaround: native Windows .zip.sha256 assets have been incorrect since
-      // 2026-09-03. Only trust the version/URL-matched upstream Scoop history;
-      // neither cached sidecar hashes nor an empty hash is safe (cjv retries it).
+      const checksumAsset = checksumAssets.get(asset.name);
       let sha256: string;
-      if (identity.toolchain === "win32-x64") {
-        const scoop = scoopChecksums.get(asset.url);
-        if (!scoop || scoop.version !== identity.version) {
-          console.error(`Skipping Windows SDK without matching Scoop checksum: ${asset.name}`);
-          continue;
+      if (requiresHistoricalChecksum(identity)) {
+        const previous = existing?.versions[identity.version]?.[identity.toolchain];
+        if (!previous || previous.url !== asset.url || previous.name !== asset.name || !SHA256_RE.test(previous.sha256)) {
+          throw new Error(`Missing verified historical Windows checksum for ${asset.name}; refusing to use its old sidecar`);
         }
-        sha256 = parseSHA256(scoop.sha256, asset.name);
+        sha256 = previous.sha256;
       } else {
-        const checksumAsset = checksumAssets.get(asset.name);
-        sha256 = checksumAsset
-          ? publishedChecksums.get(checksumAsset.url) ?? ""
-          : knownChecksums.get(asset.url) ?? "";
+        sha256 = (checksumAsset && publishedChecksums.get(checksumAsset.url)) || knownChecksums.get(asset.url) || "";
+        if (identity.toolchain === "win32-x64" && !SHA256_RE.test(sha256)) {
+          throw new Error(`Missing valid Windows SDK checksum for ${asset.name}`);
+        }
       }
       const entry: SdkPackage = { name: asset.name, sha256, url: asset.url };
       packages[identity.toolchain] = entry;

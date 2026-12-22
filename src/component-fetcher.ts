@@ -4,7 +4,7 @@ import type { RawRelease, RawReleaseAsset } from "./components.js";
 const USER_AGENT = "Mozilla/5.0 (cangjie-version-manifest scraper)";
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_REDIRECTS = 5;
-const PER_PAGE = 50;
+const PER_PAGE = 100;
 const MAX_PAGES = 20;
 
 // stdx 与 stdx-doc 发布在 gitcode 的 cangjie_stdx 仓库。
@@ -75,7 +75,7 @@ function fetchJsonOnce(
             return;
           }
           const next = new URL(res.headers.location, url).toString();
-          fetchJsonOnce(next, new URL(next).origin === new URL(url).origin ? headers : {}, redirectsLeft - 1).then(resolve, reject);
+          fetchJsonOnce(next, {}, redirectsLeft - 1).then(resolve, reject);
           return;
         }
 
@@ -174,16 +174,22 @@ export async function fetchAllReleases(apiBase: string, headers: Record<string, 
   throw new Error(`Incomplete release list: reached ${MAX_PAGES} full pages at ${apiBase}`);
 }
 
+// This secret is for the GitCode API only, never GitHub or download URLs.
+export function gitCodeApiHeaders(url: string, token = process.env.GITCODE_TOKEN): Record<string, string> {
+  const value = token?.trim();
+  return value && new URL(url).origin === "https://api.gitcode.com" ? { Authorization: `Bearer ${value}` } : {};
+}
+
 export async function fetchStdxReleases(): Promise<RawRelease[]> {
   console.error(`Fetching stdx releases from ${STDX_RELEASES_API}…`);
-  const releases = await fetchAllReleases(STDX_RELEASES_API, {});
+  const releases = await fetchAllReleases(STDX_RELEASES_API, gitCodeApiHeaders(STDX_RELEASES_API));
   console.error(`  found ${releases.length} stdx release(s)`);
   return releases;
 }
 
 export async function fetchNightlyReleases(): Promise<RawRelease[]> {
   console.error(`Fetching nightly releases from ${NIGHTLY_RELEASES_API}…`);
-  const releases = await fetchAllReleases(NIGHTLY_RELEASES_API, {});
+  const releases = await fetchAllReleases(NIGHTLY_RELEASES_API, gitCodeApiHeaders(NIGHTLY_RELEASES_API));
   console.error(`  found ${releases.length} nightly release(s)`);
   return releases;
 }

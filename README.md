@@ -59,30 +59,9 @@
 例如：`win32-x64-ohos`、`darwin-arm64-ios`、`linux-x64-android` 和 `win32-x64-ohos-arm32`。
 
 每个工具链条目包含 `name`、`sha256` 和 `url`。
-除下述标准 Windows x64 特殊处理外，nightly 生成器会读取上游 Release 中与 SDK 同名的
-`.sha256` 文件，验证摘要格式后写入 `sha256`。上游未提供校验文件时，使用空摘要以保持兼容。
+nightly 生成器从 Release 中读取与 SDK 同名的 `.sha256` 文件，验证摘要格式后写入清单；同一 SDK URL 已有的摘要可以复用。新发布的原生 Windows x64 ZIP 也使用官方校验文件，不再请求 Scoop 提交历史。没有可用的有效摘要时，原生 Windows 包会使本次刷新失败，不会发布空摘要。其它平台保留原有行为。
 
-### 临时兼容处理（workaround）：标准 Windows nightly 校验和
-
-从 2026 年 9 月 3 日的构建开始，上游标准 Windows x64 的 `.zip.sha256` 与实际下载的 ZIP 不一致；
-已验证截至 9 月 12 日的全部 10 个构建均存在此问题。
-上游 [Scoop manifest](https://gitcode.com/Cangjie/nightly_build/blob/main/bucket/cangjie-nightly.json)
-保存了正确摘要，其中 9 月 3 日至 11 日的历史条目均与独立下载计算的结果一致。
-问题出在上游发布的校验文件，生成器此前只是转录了其中的摘要。
-
-仅针对 `win32-x64`，生成器直接从 GitCode 读取 Scoop manifest 的提交历史，
-按 SDK 版本和完整下载 URL 精确匹配，优先使用最新的匹配提交，并覆盖此前缓存的 sidecar 摘要。
-Windows → OHOS 和 OHOS ARM32 交叉编译包继续使用已验证正常的 Release 校验文件。
-
-没有匹配 Scoop 记录的标准 Windows 包暂不列入清单，包括上游支持 Scoop 之前的旧构建，
-待匹配记录出现后再加入。此处不能发布空摘要或回退到已知错误的 `.sha256`，
-否则客户端可能再次读取该文件。网络请求失败或 Scoop 元数据格式错误时，生成器会在写入清单前终止。
-运行 `pnpm scrape:nightly` 也会利用上游历史记录修正已有的标准 Windows 摘要。
-
-只有在确认上游最终 ZIP 与 `.sha256` 一致后，才能移除此 workaround；
-移除时仍需保留对受影响历史版本的处理方式。
-公开的 [Scoop 更新脚本](https://gitcode.com/Cangjie/nightly_build/blob/main/tools/update_manifest.py)
-会计算本地 ZIP 的哈希或接受 `--hash` 参数，但不会生成出错的 Release 校验文件。
+兼容历史数据：2026-09-03 至切换前（2026-12-21）的原生 Windows x64 ZIP 曾存在上游 sidecar 与下载内容不符的情况。生成器按版本、文件名和下载 URL 保留已验证的历史记录；遇到这段时间的未知 Windows 包不会信任旧 sidecar，也不会覆盖已有清单。
 
 ### 附加组件
 
@@ -145,6 +124,10 @@ nightly 工作流与 cjcj 工作流每 6 小时运行一次，分别将 `nightly
 组件或 nightly 接口返回 429 时会有限退避，遵守 Retry-After；超出等待预算则保留原清单并报告失败。
 抓取不完整、最新版本回退、已有平台或组件消失时拒绝覆盖。nightly 允许发布新版本时滚动淘汰最旧历史。
 确认上游有意撤回的版本或组件后，需要单独审核清单变更。
+
+### GitCode API 认证
+
+可以在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加 `GITCODE_TOKEN`（可读取上述公开发布信息的最小权限 GitCode PAT）。本地运行时可用同名环境变量。未设置时保持匿名访问；设置后仅对 `https://api.gitcode.com` 的 Release API 请求发送 Bearer 认证头，不随重定向或资产下载发送。GitHub 数据源仍使用独立的 `GITHUB_TOKEN`。
 
 ## 本地使用
 

@@ -28,6 +28,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm scrape:nightly
+        env:
+          GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
 
       - name: Commit nightly manifest
         shell: bash
