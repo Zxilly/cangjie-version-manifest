@@ -1,5 +1,6 @@
 import { fetchNightlyReleases, fetchText } from "./component-fetcher.js";
 import { readNightlyManifest, writeNightlyManifest } from "./manifest-file.js";
+import { assertChannelProgress } from "./manifest-update.js";
 import { buildNightlyChannel } from "./nightly.js";
 import { fetchScoopChecksums } from "./nightly-scoop.js";
 import { detectToolchainKey } from "./transform.js";
@@ -17,6 +18,7 @@ async function main(): Promise<void> {
     throw new Error("Nightly manifest is empty");
   }
 
+  assertChannelProgress("nightly", existing, nightly);
   await writeNightlyManifest(nightly);
   console.error(`Nightly: ${Object.keys(nightly.versions).length}, latest ${nightly.latest}`);
 }
