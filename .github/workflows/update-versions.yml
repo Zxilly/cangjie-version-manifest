@@ -30,6 +30,7 @@ jobs:
 
       - run: pnpm scrape:releases
         env:
+          GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
           # Lifts the GitHub API rate limit when fetching cangjie-docs-bundle
           # releases for the doc component links.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
