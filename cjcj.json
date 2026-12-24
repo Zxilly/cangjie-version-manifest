@@ -1,6 +1,83 @@
 {
-  "latest": "0.0.4",
+  "latest": "0.0.5",
   "versions": {
+    "0.0.5": {
+      "darwin-arm64": {
+        "name": "cjcj-0.0.5-darwin-arm64.tar.gz",
+        "sha256": "bab6b93dba01602b40d923ea1d99d213ec618569fc2868b3c5c2ad4f816297fb",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-arm64.tar.gz"
+      },
+      "darwin-arm64-android": {
+        "name": "cjcj-0.0.5-darwin-arm64-android.tar.gz",
+        "sha256": "2eab52f420ef97de531aa511e771903bffdba624e61e96310f1657e154e964ab",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-arm64-android.tar.gz"
+      },
+      "darwin-arm64-ios": {
+        "name": "cjcj-0.0.5-darwin-arm64-ios.tar.gz",
+        "sha256": "4714cf97a3babf571c5ecdc5d894df48c5f126634e9b3f707393b875ec023a09",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-arm64-ios.tar.gz"
+      },
+      "darwin-arm64-ohos": {
+        "name": "cjcj-0.0.5-darwin-arm64-ohos.tar.gz",
+        "sha256": "a007a2aa923f23e6ac24a98d6c6e8a63fbf0c5a70b713eee14e66b0be7d4c4f1",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-arm64-ohos.tar.gz"
+      },
+      "darwin-arm64-wasm": {
+        "name": "cjcj-0.0.5-darwin-arm64-wasm.tar.gz",
+        "sha256": "a49699853c11888818eb6db322830efd709f483f508097445fc1a8907a64e2c2",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-arm64-wasm.tar.gz"
+      },
+      "darwin-x64": {
+        "name": "cjcj-0.0.5-darwin-x64.tar.gz",
+        "sha256": "a84e2242707440f464ab461ca0063d31f2585dbd38100284b405d16464d0106c",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-darwin-x64.tar.gz"
+      },
+      "linux-arm64": {
+        "name": "cjcj-0.0.5-linux-aarch64.tar.gz",
+        "sha256": "bebe541d3887bfcc4e2931a1dd3920993bdcb72f2ec7be062e5031074256a624",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-linux-aarch64.tar.gz"
+      },
+      "linux-x64": {
+        "name": "cjcj-0.0.5-linux-x64.tar.gz",
+        "sha256": "eafffae31ed1fab61f123f892ea3e2b93b75885fb5eb5cb1bc3be4a353d529f3",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-linux-x64.tar.gz"
+      },
+      "linux-x64-android": {
+        "name": "cjcj-0.0.5-linux-x64-android.tar.gz",
+        "sha256": "65287ab1791fbed0df6e97f84803730932724293fc9feb8c754777a5a127bd25",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-linux-x64-android.tar.gz"
+      },
+      "linux-x64-ohos": {
+        "name": "cjcj-0.0.5-linux-x64-ohos.tar.gz",
+        "sha256": "eadc7d697cd342a09870fcd42ba107f3b5670f2537746d2e925362fb00b001c6",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-linux-x64-ohos.tar.gz"
+      },
+      "linux-x64-wasm": {
+        "name": "cjcj-0.0.5-linux-x64-wasm.tar.gz",
+        "sha256": "16dd09b9669f34c7a05ae4743f5ab3335a7698bf94202e0cef5364bb6b5d5fc0",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-linux-x64-wasm.tar.gz"
+      },
+      "win32-x64": {
+        "name": "cjcj-0.0.5-windows-x64.zip",
+        "sha256": "440c79319ff12437248f03e3c357327b113b6277b0c45a3ab8d966974c0fe226",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-windows-x64.zip"
+      },
+      "win32-x64-android": {
+        "name": "cjcj-0.0.5-windows-x64-android.zip",
+        "sha256": "024d0436331861e3b329b677b0f4de1ee85293a7e385cf944cc51ea8af39e8b8",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-windows-x64-android.zip"
+      },
+      "win32-x64-ohos": {
+        "name": "cjcj-0.0.5-windows-x64-ohos.zip",
+        "sha256": "20ece255453b8e1f575229f50bdc137a0ef3df468c0d8409994a08d0a5d05b14",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-windows-x64-ohos.zip"
+      },
+      "win32-x64-wasm": {
+        "name": "cjcj-0.0.5-windows-x64-wasm.zip",
+        "sha256": "bdf3e3e25981d8bb4243b30a532d89f005ba99a8c99745c47097e3777480ae04",
+        "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-0.0.5-windows-x64-wasm.zip"
+      }
+    },
     "0.0.4": {
       "darwin-arm64": {
         "name": "cjcj-0.0.4-darwin-arm64.tar.gz",
@@ -234,6 +311,35 @@
     }
   },
   "components": {
+    "0.0.5": {
+      "stdx": {
+        "linux-aarch64": {
+          "name": "cjcj-stdx-0.0.5-linux-aarch64.zip",
+          "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-stdx-0.0.5-linux-aarch64.zip",
+          "sha256": "6f7fb67e7a2b109ab20b8690253f836f9124cc6817d1ac0d9a169cb188439d85"
+        },
+        "linux-x64": {
+          "name": "cjcj-stdx-0.0.5-linux-x64.zip",
+          "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-stdx-0.0.5-linux-x64.zip",
+          "sha256": "66d985be0b7b9bcadf34e385a6eb569b91c11c22b840928e76f5edbb9451f4e0"
+        },
+        "mac-aarch64": {
+          "name": "cjcj-stdx-0.0.5-darwin-arm64.zip",
+          "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-stdx-0.0.5-darwin-arm64.zip",
+          "sha256": "8cef41caf14f655ebb11c1d1ddf03357d86239ec980e25b4c7661c1f2025420a"
+        },
+        "mac-x64": {
+          "name": "cjcj-stdx-0.0.5-darwin-x64.zip",
+          "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-stdx-0.0.5-darwin-x64.zip",
+          "sha256": "a59feae06f966cdc2c4374ea9525cf481458f995e143ba8bbca6755c4581de86"
+        },
+        "windows-x64": {
+          "name": "cjcj-stdx-0.0.5-windows-x64.zip",
+          "url": "https://github.com/cjcj-dev/cjcj/releases/download/v0.0.5/cjcj-stdx-0.0.5-windows-x64.zip",
+          "sha256": "6709ab3097b2299d354597519de8d289fa2a436c3c74d2aa77bc6893ad81c9ac"
+        }
+      }
+    },
     "0.0.4": {
       "stdx": {
         "linux-aarch64": {
