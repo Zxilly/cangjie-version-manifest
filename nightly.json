@@ -1,77 +1,5 @@
 {
   "versions": {
-    "1.3.0-alpha.20261127001016": {
-      "linux-arm64": {
-        "name": "cangjie-sdk-linux-aarch64-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-linux-aarch64-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "linux-x64": {
-        "name": "cangjie-sdk-linux-x64-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-linux-x64-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "linux-x64-android": {
-        "name": "cangjie-sdk-linux-x64-android-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-linux-x64-android-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "linux-x64-ohos": {
-        "name": "cangjie-sdk-linux-x64-ohos-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-linux-x64-ohos-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "darwin-arm64": {
-        "name": "cangjie-sdk-mac-aarch64-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-mac-aarch64-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "darwin-arm64-android": {
-        "name": "cangjie-sdk-mac-aarch64-android-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-mac-aarch64-android-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "darwin-arm64-ios": {
-        "name": "cangjie-sdk-mac-aarch64-ios-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-mac-aarch64-ios-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "darwin-arm64-ohos": {
-        "name": "cangjie-sdk-mac-aarch64-ohos-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-mac-aarch64-ohos-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "darwin-x64": {
-        "name": "cangjie-sdk-mac-x64-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-mac-x64-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "ohos-arm64": {
-        "name": "cangjie-sdk-ohos-aarch64-1.3.0-alpha.20261127001016.tar.gz",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-ohos-aarch64-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "win32-x64": {
-        "name": "cangjie-sdk-windows-x64-1.3.0-alpha.20261127001016.zip",
-        "sha256": "9e2fb0c25c23cdbe22accd565115e72de9c33bdba6f9ba34c07de940488017d1",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-windows-x64-1.3.0-alpha.20261127001016.zip"
-      },
-      "win32-x64-android": {
-        "name": "cangjie-sdk-windows-x64-android-1.3.0-alpha.20261127001016.zip",
-        "sha256": "",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-windows-x64-android-1.3.0-alpha.20261127001016.zip"
-      },
-      "win32-x64-ohos": {
-        "name": "cangjie-sdk-windows-x64-ohos-1.3.0-alpha.20261127001016.zip",
-        "sha256": "b685bf2a8319367c245e018729be77a35a2f6d0c829390e72597ae4875f6608c",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-windows-x64-ohos-1.3.0-alpha.20261127001016.zip"
-      },
-      "win32-x64-ohos-arm32": {
-        "name": "cangjie-sdk-windows-x64-ohos-arm32-1.3.0-alpha.20261127001016.zip",
-        "sha256": "4c4109fd97c4cd5527af5a2cab835b9b50c4187afd70469fcd8c92182857f948",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-sdk-windows-x64-ohos-arm32-1.3.0-alpha.20261127001016.zip"
-      }
-    },
     "1.3.0-alpha.20261128001031": {
       "linux-arm64": {
         "name": "cangjie-sdk-linux-aarch64-1.3.0-alpha.20261128001031.tar.gz",
@@ -2134,70 +2062,82 @@
         "sha256": "db79a3ed507781e6d46107e74ac25ad673fac318696bd67dd8a50fb0eae452f0",
         "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261226001009/cangjie-sdk-windows-x64-ohos-arm32-1.3.0-alpha.20261226001009.zip"
       }
+    },
+    "1.3.0-alpha.20261227001009": {
+      "linux-arm64": {
+        "name": "cangjie-sdk-linux-aarch64-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-linux-aarch64-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "linux-x64": {
+        "name": "cangjie-sdk-linux-x64-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-linux-x64-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "linux-x64-android": {
+        "name": "cangjie-sdk-linux-x64-android-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-linux-x64-android-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "linux-x64-ohos": {
+        "name": "cangjie-sdk-linux-x64-ohos-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-linux-x64-ohos-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "darwin-arm64": {
+        "name": "cangjie-sdk-mac-aarch64-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-mac-aarch64-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "darwin-arm64-android": {
+        "name": "cangjie-sdk-mac-aarch64-android-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-mac-aarch64-android-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "darwin-arm64-ios": {
+        "name": "cangjie-sdk-mac-aarch64-ios-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-mac-aarch64-ios-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "darwin-arm64-ohos": {
+        "name": "cangjie-sdk-mac-aarch64-ohos-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-mac-aarch64-ohos-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "darwin-x64": {
+        "name": "cangjie-sdk-mac-x64-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-mac-x64-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "ohos-arm64": {
+        "name": "cangjie-sdk-ohos-aarch64-1.3.0-alpha.20261227001009.tar.gz",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-ohos-aarch64-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "win32-x64": {
+        "name": "cangjie-sdk-windows-x64-1.3.0-alpha.20261227001009.zip",
+        "sha256": "6c28d834d5ee822714f9fc29115813ba918a60074ac662560bd0d7db9aac73f7",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-windows-x64-1.3.0-alpha.20261227001009.zip"
+      },
+      "win32-x64-android": {
+        "name": "cangjie-sdk-windows-x64-android-1.3.0-alpha.20261227001009.zip",
+        "sha256": "",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-windows-x64-android-1.3.0-alpha.20261227001009.zip"
+      },
+      "win32-x64-ohos": {
+        "name": "cangjie-sdk-windows-x64-ohos-1.3.0-alpha.20261227001009.zip",
+        "sha256": "d595a955d6a36c9aad95884ff8c992f26f0be2ff487f56dd103ca4d2c7429198",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-windows-x64-ohos-1.3.0-alpha.20261227001009.zip"
+      },
+      "win32-x64-ohos-arm32": {
+        "name": "cangjie-sdk-windows-x64-ohos-arm32-1.3.0-alpha.20261227001009.zip",
+        "sha256": "be4051733166425e4333324ce5764f3b66f6ba3a906a1de35788b535a36d7295",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-sdk-windows-x64-ohos-arm32-1.3.0-alpha.20261227001009.zip"
+      }
     }
   },
-  "latest": "1.3.0-alpha.20261226001009",
+  "latest": "1.3.0-alpha.20261227001009",
   "components": {
-    "1.3.0-alpha.20261127001016": {
-      "docs": {
-        "name": "cangjie-docs-html-1.3.0-alpha.20261127001016.tar.gz",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-docs-html-1.3.0-alpha.20261127001016.tar.gz"
-      },
-      "stdx": {
-        "android-aarch64": {
-          "name": "cangjie-stdx-android-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-android-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "android-arm32": {
-          "name": "cangjie-stdx-android-arm32-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-android-arm32-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "ios-aarch64": {
-          "name": "cangjie-stdx-ios-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-ios-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "ios-simulator-aarch64": {
-          "name": "cangjie-stdx-ios-simulator-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-ios-simulator-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "ios-simulator-x64": {
-          "name": "cangjie-stdx-ios-simulator-x64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-ios-simulator-x64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "linux-aarch64": {
-          "name": "cangjie-stdx-linux-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-linux-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "linux-x64": {
-          "name": "cangjie-stdx-linux-x64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-linux-x64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "mac-aarch64": {
-          "name": "cangjie-stdx-mac-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-mac-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "mac-x64": {
-          "name": "cangjie-stdx-mac-x64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-mac-x64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "ohos-aarch64": {
-          "name": "cangjie-stdx-ohos-aarch64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-ohos-aarch64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "ohos-x64": {
-          "name": "cangjie-stdx-ohos-x64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-ohos-x64-1.3.0-alpha.20261127001016.1.zip"
-        },
-        "windows-x64": {
-          "name": "cangjie-stdx-windows-x64-1.3.0-alpha.20261127001016.1.zip",
-          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-windows-x64-1.3.0-alpha.20261127001016.1.zip"
-        }
-      },
-      "stdx-docs": {
-        "name": "cangjie-stdx-docs-html-1.3.0-alpha.20261127001016.1.tar.gz",
-        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261127001016/cangjie-stdx-docs-html-1.3.0-alpha.20261127001016.1.tar.gz"
-      }
-    },
     "1.3.0-alpha.20261128001031": {
       "docs": {
         "name": "cangjie-docs-html-1.3.0-alpha.20261128001031.tar.gz",
@@ -3916,6 +3856,66 @@
       "stdx-docs": {
         "name": "cangjie-stdx-docs-html-1.3.0-alpha.20261226001009.1.tar.gz",
         "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261226001009/cangjie-stdx-docs-html-1.3.0-alpha.20261226001009.1.tar.gz"
+      }
+    },
+    "1.3.0-alpha.20261227001009": {
+      "docs": {
+        "name": "cangjie-docs-html-1.3.0-alpha.20261227001009.tar.gz",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-docs-html-1.3.0-alpha.20261227001009.tar.gz"
+      },
+      "stdx": {
+        "android-aarch64": {
+          "name": "cangjie-stdx-android-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-android-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "android-arm32": {
+          "name": "cangjie-stdx-android-arm32-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-android-arm32-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "ios-aarch64": {
+          "name": "cangjie-stdx-ios-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-ios-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "ios-simulator-aarch64": {
+          "name": "cangjie-stdx-ios-simulator-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-ios-simulator-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "ios-simulator-x64": {
+          "name": "cangjie-stdx-ios-simulator-x64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-ios-simulator-x64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "linux-aarch64": {
+          "name": "cangjie-stdx-linux-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-linux-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "linux-x64": {
+          "name": "cangjie-stdx-linux-x64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-linux-x64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "mac-aarch64": {
+          "name": "cangjie-stdx-mac-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-mac-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "mac-x64": {
+          "name": "cangjie-stdx-mac-x64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-mac-x64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "ohos-aarch64": {
+          "name": "cangjie-stdx-ohos-aarch64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-ohos-aarch64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "ohos-x64": {
+          "name": "cangjie-stdx-ohos-x64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-ohos-x64-1.3.0-alpha.20261227001009.1.zip"
+        },
+        "windows-x64": {
+          "name": "cangjie-stdx-windows-x64-1.3.0-alpha.20261227001009.1.zip",
+          "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-windows-x64-1.3.0-alpha.20261227001009.1.zip"
+        }
+      },
+      "stdx-docs": {
+        "name": "cangjie-stdx-docs-html-1.3.0-alpha.20261227001009.1.tar.gz",
+        "url": "https://gitcode.com/Cangjie/nightly_build/releases/download/1.3.0-alpha.20261227001009/cangjie-stdx-docs-html-1.3.0-alpha.20261227001009.1.tar.gz"
       }
     }
   }
